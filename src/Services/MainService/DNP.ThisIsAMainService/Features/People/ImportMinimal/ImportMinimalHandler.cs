@@ -1,13 +1,16 @@
 using CsvHelper;
+
 using DNP.ThisIsAMainService.Common.ResultPattern;
+
 using Ganss.Excel;
+
 using Microsoft.AspNetCore.Mvc;
 
 namespace DNP.ThisIsAMainService.Features.People.ImportMinimal;
 
 public record ImportMinimalPayload(
     [FromForm] string NameOfIMport,
-    IFormFile  ImportFile
+    IFormFile ImportFile
 );
 
 [CsvRecord]

@@ -2,9 +2,9 @@
 
 namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Repositories;
 
-public class PersonRepository(PeopleDbContext dbContext) : IPersonRepository
+public class PersonRepository(AppDbContext dbContext) : IPersonRepository
 {
-    private readonly PeopleDbContext _dbContext = dbContext;
+    private readonly AppDbContext _dbContext = dbContext;
 
     public async Task Add(Person person, CancellationToken cancellationToken = default)
     {

@@ -11,7 +11,7 @@ public static class CreatePeopleEndpoint
     {
         public RouteGroupBuilder AddCreatePersonEndpoint()
         {
-            builder.MapPost(Route, async(
+            builder.MapPost(Route, async (
                 [FromBody] CreatePersonPayload payload,
                 [FromServices] CreatePeopleCommandHandler handler,
                 CancellationToken cancellationToken = default
@@ -24,7 +24,7 @@ public static class CreatePeopleEndpoint
             .Produces(StatusCodes.Status201Created)
             .Produces(StatusCodes.Status406NotAcceptable)
             .Produces(StatusCodes.Status500InternalServerError);
-            
+
             return builder;
         }
     }

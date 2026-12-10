@@ -1,11 +1,13 @@
+using System.Diagnostics;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
+
 using DNP.ThisIsAMainService.Features.People;
 using DNP.ThisIsAMainService.Infrastructures.EntityFramework;
 using DNP.ThisIsAMainService.Infrastructures.ExceptionHandlers;
 using DNP.ThisIsAMainService.Infrastructures.HealthChecks;
+
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using System.Diagnostics;
-using System.Text.Encodings.Web;
-using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -34,7 +34,7 @@ add-migration name:
 	dotnet ef migrations add {{name}} \
 		-p src/Services/MainService/DNP.ThisIsAMainService \
 		-s src/Services/MainService/DNP.ThisIsAMainService \
-		-c PeopleDbContext \
+		-c AppDbContext \
 		-o Infrastructures/EntityFramework/Migrations
 
 remove-migration:
@@ -42,21 +42,21 @@ remove-migration:
 	dotnet ef migrations remove \
 		-p src/Services/MainService/DNP.ThisIsAMainService \
 		-s src/Services/MainService/DNP.ThisIsAMainService \
-		-c PeopleDbContext
+		-c AppDbContext
 
 revert-migration name:
 	clear
 	dotnet ef database update {{name}} \
 		-p src/Services/MainService/DNP.ThisIsAMainService \
 		-s src/Services/MainService/DNP.ThisIsAMainService \
-		-c PeopleDbContext
+		-c AppDbContext
 
 migration-bundle:
 	clear
 	dotnet ef migrations bundle \
 		-p src/Services/MainService/DNP.ThisIsAMainService \
 		-s src/Services/MainService/DNP.ThisIsAMainService \
-		-c PeopleDbContext \
+		-c AppDbContext \
 		-o deploy/efbundle.exe --force
 
 migration-run:
@@ -83,3 +83,7 @@ start: migration-bundle migration-run
 	dotnet watch \
 		--project src/Services/MainService/DNP.ThisIsAMainService \
 		--no-build --no-launch-profile --no-restore --verbosity normal 
+
+dotnet-format:
+	clear
+	dotnet format --exclude **/Migrations

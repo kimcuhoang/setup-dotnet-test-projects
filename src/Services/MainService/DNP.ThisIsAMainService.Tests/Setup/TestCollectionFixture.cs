@@ -19,7 +19,7 @@ public class TestCollectionFixture(TestAssemblyFixture assemblyFixture) : IAsync
                     this.testOutputHelper?.WriteLine(container.ConnectionString);
                 }
             }
-        ); 
+        );
     }
 
     public async ValueTask DisposeAsync()
@@ -28,4 +28,3 @@ public class TestCollectionFixture(TestAssemblyFixture assemblyFixture) : IAsync
         GC.SuppressFinalize(this);
     }
 }
-

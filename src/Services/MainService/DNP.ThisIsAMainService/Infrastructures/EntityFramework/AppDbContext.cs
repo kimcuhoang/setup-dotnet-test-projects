@@ -1,10 +1,12 @@
-﻿using DNP.ThisIsAMainService.Domain.People;
+﻿using System.Reflection;
+
+using DNP.ThisIsAMainService.Domain.People;
+
 using Microsoft.EntityFrameworkCore;
-using System.Reflection;
 
 namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework;
 
-public class PeopleDbContext(DbContextOptions options) : DbContext(options)
+public class AppDbContext(DbContextOptions options) : DbContext(options)
 {
     public DbSet<Person> People => Set<Person>();
 

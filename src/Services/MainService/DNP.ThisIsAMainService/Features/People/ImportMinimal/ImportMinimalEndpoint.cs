@@ -10,7 +10,7 @@ public static class ImportMinimalEndpoint
     {
         public RouteGroupBuilder AddImportMinimalEndpoint()
         {
-            builder.MapPost(Route, async(
+            builder.MapPost(Route, async (
                 [AsParameters] ImportMinimalPayload payload,
                 [FromServices] ImportMinimalHandler handler,
                 CancellationToken cancellationToken = default

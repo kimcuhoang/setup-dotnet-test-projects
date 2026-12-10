@@ -1,6 +1,7 @@
 ﻿using DNP.ThisIsAMainService.Tests.TestOOP.Domain;
 
 namespace DNP.ThisIsAMainService.Tests.TestOOP.Dto;
+
 internal class CampaignDto
 {
     public Guid Id { get; init; }

@@ -1,5 +1,6 @@
 using DNP.ThisIsAMainService.Domain.People;
 using DNP.ThisIsAMainService.Infrastructures.EntityFramework.Repositories;
+
 using Microsoft.EntityFrameworkCore;
 
 namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework;
@@ -12,24 +13,24 @@ internal static class EntityFrameworkRegistration
         {
             var connectionString = builder.Configuration.GetConnectionString(nameOfConnectionString);
 
-            builder.Services.AddDbContextPool<DbContext, PeopleDbContext>(db =>
+            builder.Services.AddDbContextPool<DbContext, AppDbContext>(db =>
             {
                 db.UseSqlServer(connectionString, options =>
                 {
                     options.EnableRetryOnFailure();
-                    options.MigrationsAssembly(typeof(PeopleDbContext).Assembly.GetName().Name);
+                    options.MigrationsAssembly(typeof(AppDbContext).Assembly.GetName().Name);
                 });
 
                 db.UseSeeding((dbContext, _) =>
                 {
-                    var peopleDbContext = (PeopleDbContext)dbContext;
+                    var peopleDbContext = (AppDbContext)dbContext;
                     peopleDbContext.SeedingData();
                 });
 
                 db.UseAsyncSeeding(async (dbContext, _, cancellationToken) =>
                 {
                     await Task.Yield();
-                    var peopleDbContext = (PeopleDbContext)dbContext;
+                    var peopleDbContext = (AppDbContext)dbContext;
                     peopleDbContext.SeedingData();
                 });
             });

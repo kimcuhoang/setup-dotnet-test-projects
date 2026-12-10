@@ -2,7 +2,7 @@ namespace DNP.ThisIsAMainService.Tests.Setup;
 
 public abstract class TestClassBase(TestCollectionFixture collectionFixture, ITestOutputHelper testOutputHelper) : IAsyncLifetime
 {
-    protected WebApplicationFactory WebApplicationFactory { get;} = collectionFixture.WebApplicationFactory;
+    protected WebApplicationFactory WebApplicationFactory { get; } = collectionFixture.WebApplicationFactory;
     protected ITestOutputHelper TestOutputHelper { get; } = testOutputHelper;
     protected readonly CancellationToken CancellationToken = TestContext.Current.CancellationToken;
     protected readonly Faker Faker = new();

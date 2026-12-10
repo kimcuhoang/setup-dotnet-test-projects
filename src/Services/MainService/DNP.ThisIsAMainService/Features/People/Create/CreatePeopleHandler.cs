@@ -7,7 +7,7 @@ public record CreatePersonPayload(string Name);
 
 public class CreatePeopleCommand(CreatePersonPayload payload)
 {
-    public CreatePersonPayload Payload {get; } = payload;
+    public CreatePersonPayload Payload { get; } = payload;
 }
 
 internal class CreatePeopleCommandHandler()
