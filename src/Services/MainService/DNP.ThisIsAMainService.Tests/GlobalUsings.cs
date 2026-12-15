@@ -16,5 +16,4 @@ global using DNP.ThisIsAMainService.Tests.Setup;
 global using PersonDomain = DNP.ThisIsAMainService.Domain.People.Person;
 
 using DNP.ThisIsAMainService.Tests;
-[assembly: AssemblyFixture(typeof(TestAssemblyFixture))]
 [assembly: CollectionBehavior<AutoBucketCollectionFactory>()]
