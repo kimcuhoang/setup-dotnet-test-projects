@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
 {
     /// <inheritdoc />
-    public partial class InitFoodMenu : Migration
+    public partial class Init_FoodMenu : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,8 +17,8 @@ namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
-                    Children = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ParentCategories = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Children = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ParentCategories = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {

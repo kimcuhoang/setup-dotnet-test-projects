@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Configuration;
-
 using Testcontainers.MsSql;
 
 namespace DNP.ThisIsAMainService.Tests.Setup.TestContainerBuilders;

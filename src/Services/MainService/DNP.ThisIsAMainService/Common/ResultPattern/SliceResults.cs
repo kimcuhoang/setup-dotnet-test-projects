@@ -1,11 +1,11 @@
 namespace DNP.ThisIsAMainService.Common.ResultPattern;
 
-public class Result
+public class SliceResult
 {
     public bool IsSuccess { get; }
     public Reason? Reason { get; }
 
-    protected Result(bool isSuccess, Reason? reason)
+    protected SliceResult(bool isSuccess, Reason? reason)
     {
         IsSuccess = isSuccess;
         Reason = reason;
@@ -25,15 +25,15 @@ public class Result
             };
     }
 
-    public static Result Success() => new(true, null);
-    public static Result Failure(Reason reason) => new(false, reason);
+    public static SliceResult Success() => new(true, null);
+    public static SliceResult Failure(Reason reason) => new(false, reason);
 }
 
-public sealed class Result<T> : Result
+public sealed class SliceResult<T> : SliceResult
 {
     public T? Value { get; }
 
-    private Result(bool isSuccess, T? value, Reason? reason) : base(isSuccess, reason)
+    private SliceResult(bool isSuccess, T? value, Reason? reason) : base(isSuccess, reason)
     {
         Value = value;
     }
@@ -52,6 +52,6 @@ public sealed class Result<T> : Result
             };
     }
 
-    public static Result<T> Success(T value) => new(true, value, null);
-    public static new Result<T> Failure(Reason reason) => new(false, default, reason);
+    public static SliceResult<T> Success(T value) => new(true, value, null);
+    public static new SliceResult<T> Failure(Reason reason) => new(false, default, reason);
 }

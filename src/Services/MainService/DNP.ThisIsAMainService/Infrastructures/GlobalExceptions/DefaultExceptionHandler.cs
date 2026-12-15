@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Diagnostics;
 
-namespace DNP.ThisIsAMainService.Infrastructures.ExceptionHandlers;
+namespace DNP.ThisIsAMainService.Infrastructures.GlobalExceptions;
 
 public class DefaultExceptionHandler(ILogger<DefaultExceptionHandler> logger) : IExceptionHandler
 {

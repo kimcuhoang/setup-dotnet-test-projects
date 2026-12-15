@@ -28,6 +28,7 @@ namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.PrimitiveCollection<string>("Children")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -36,6 +37,7 @@ namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.PrimitiveCollection<string>("ParentCategories")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -72,6 +74,7 @@ namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 

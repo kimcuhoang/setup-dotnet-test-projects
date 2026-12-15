@@ -8,7 +8,7 @@
 		<NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
 	</PropertyGroup>
 
-	<ItemGroup Condition="$(MSBuildProjectName.EndsWith('.TestsV1'))">
+	<ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
 		<None Include="$(MSBuildThisFileDirectory)testconfig.json">
 			<Link>testconfig.json</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

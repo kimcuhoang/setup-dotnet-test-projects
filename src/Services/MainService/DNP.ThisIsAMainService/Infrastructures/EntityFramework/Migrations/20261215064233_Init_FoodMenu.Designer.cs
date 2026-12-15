@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261210031442_Init-FoodMenu")]
-    partial class InitFoodMenu
+    [Migration("20261215064233_Init_FoodMenu")]
+    partial class Init_FoodMenu
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -31,6 +31,7 @@ namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.PrimitiveCollection<string>("Children")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -39,6 +40,7 @@ namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.PrimitiveCollection<string>("ParentCategories")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -75,6 +77,7 @@ namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 

@@ -1,9 +1,7 @@
-﻿# use PowerShell instead of sh:
-set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
-
+﻿
 default:
 	clear
-	just --list
+	@just --list
 
 install-dotnet-tools:
 	clear
@@ -27,7 +25,7 @@ latest-nuget-packages:
 
 clean-untrack:
 	clear
-	git clean -fdx
+	git clean -dfx
 
 add-migration name:
 	clear
@@ -61,7 +59,9 @@ migration-bundle:
 
 migration-run:
 	clear
-	deploy/efbundle.exe --verbose --connection "Data Source=localhost,1433;Initial Catalog=People-Service;User ID=sa;Password=P@ssword;TrustServerCertificate=true;"
+	deploy/efbundle.exe \
+		--verbose \
+		--connection "Data Source=localhost,1433;Initial Catalog=People-Service;User ID=sa;Password=P@ssword;TrustServerCertificate=true;"
 
 build:
 	clear

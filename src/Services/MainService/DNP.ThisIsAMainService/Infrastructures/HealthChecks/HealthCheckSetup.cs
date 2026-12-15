@@ -1,19 +1,34 @@
 ﻿using System.Text;
 using System.Text.Json;
-
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Options;
+using DotnetHealthCheckOptions = Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions;
 
 namespace DNP.ThisIsAMainService.Infrastructures.HealthChecks;
 
-public static class HealthCheckRegistration
+public static class HealthCheckSetup
 {
-    public static IHealthChecksBuilder AddCustomHealthChecks(this IHealthChecksBuilder builder)
+    public static WebApplicationBuilder AddHealthChecks(this WebApplicationBuilder builder)
     {
-        return builder
-            .AddCheck<ManualDbContextHealthCheck>("Manual HealthCheck", failureStatus: HealthStatus.Unhealthy)
-            .AddDbContextCheck<DbContext>("Via  Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore", failureStatus: HealthStatus.Unhealthy);
+        builder.Services
+            .AddOptions<HealthCheckOptions>()
+            .BindConfiguration(nameof(HealthCheckOptions));
+
+        builder.Services.AddHealthChecks();
+
+        return builder;
     }
+
+    public static WebApplication UseCustomHealthChecks(this WebApplication app)
+    {
+        var healthcheckOptions = app.Services.GetRequiredService<IOptions<HealthCheckOptions>>().Value;
+        app.UseHealthChecks(healthcheckOptions.Endpoint, new DotnetHealthCheckOptions
+        {
+            ResponseWriter = WriteResponse,
+        });
+        return app;
+    }
+
 
     public static Task WriteResponse(HttpContext context, HealthReport healthReport)
     {

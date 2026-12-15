@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261210031413_Init-People")]
-    partial class InitPeople
+    [Migration("20261215064154_Init_People")]
+    partial class Init_People
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -32,6 +32,7 @@ namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
+                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 

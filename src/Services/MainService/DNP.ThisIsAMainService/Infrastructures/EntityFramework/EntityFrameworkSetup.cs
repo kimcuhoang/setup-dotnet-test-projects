@@ -1,11 +1,11 @@
 using DNP.ThisIsAMainService.Domain.People;
 using DNP.ThisIsAMainService.Infrastructures.EntityFramework.Repositories;
-
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework;
 
-internal static class EntityFrameworkRegistration
+internal static class EntityFrameworkSetup
 {
     extension(WebApplicationBuilder builder)
     {
@@ -36,6 +36,11 @@ internal static class EntityFrameworkRegistration
             });
 
             builder.Services.AddScoped<IPersonRepository, PersonRepository>();
+
+            builder.Services
+                .AddHealthChecks()
+                .AddCheck<ManualDbContextHealthCheck>("Manual HealthCheck", failureStatus: HealthStatus.Unhealthy)
+                .AddDbContextCheck<DbContext>("Via  Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore", failureStatus: HealthStatus.Unhealthy);;
 
             return builder;
         }

@@ -22,11 +22,11 @@ public partial class ImportMinimalPersonModel
 
 public class ImportMinimalHandler()
 {
-    public async Task<Result<List<ImportMinimalPersonModel>>> Handle(ImportMinimalPayload payload, CancellationToken cancellationToken)
+    public async Task<SliceResult<List<ImportMinimalPersonModel>>> Handle(ImportMinimalPayload payload, CancellationToken cancellationToken)
     {
         using var stream = payload.ImportFile.OpenReadStream();
         using var csv = CsvReader.Create(stream, new CsvReaderOptions { Separator = ',' });
         var records = csv.GetRecords<ImportMinimalPersonModel>().ToList();
-        return Result<List<ImportMinimalPersonModel>>.Success(records);
+        return SliceResult<List<ImportMinimalPersonModel>>.Success(records);
     }
 }

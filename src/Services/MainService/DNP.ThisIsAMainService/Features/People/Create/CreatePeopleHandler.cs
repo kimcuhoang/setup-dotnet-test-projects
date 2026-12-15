@@ -12,7 +12,7 @@ public class CreatePeopleCommand(CreatePersonPayload payload)
 
 internal class CreatePeopleCommandHandler()
 {
-    public async Task<Result> Handle(CreatePeopleCommand command, CancellationToken cancellationToken = default)
+    public async Task<SliceResult> Handle(CreatePeopleCommand command, CancellationToken cancellationToken = default)
     {
         var payload = command.Payload;
 
@@ -20,7 +20,7 @@ internal class CreatePeopleCommandHandler()
 
         if (payload.Name.Contains("DUPLICATE", StringComparison.OrdinalIgnoreCase))
         {
-            return Result.Failure(Reason.NotAcceptable(message: "This user's name is being used"));
+            return SliceResult.Failure(Reason.NotAcceptable(message: "This user's name is being used"));
         }
 
         if (payload.Name.Contains("EXCEPTION", StringComparison.OrdinalIgnoreCase))
@@ -28,6 +28,6 @@ internal class CreatePeopleCommandHandler()
             throw new Exception("This is expected exception");
         }
 
-        return Result.Success();
+        return SliceResult.Success();
     }
 }
