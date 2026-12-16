@@ -3,7 +3,7 @@ using DNP.ThisIsAMainService.Features.People.ImportMinimal;
 
 namespace DNP.ThisIsAMainService.Features.People;
 
-public static class PeopleFeatureRegistration
+public static class PeopleFeatureSetup
 {
     extension(WebApplicationBuilder builder)
     {
