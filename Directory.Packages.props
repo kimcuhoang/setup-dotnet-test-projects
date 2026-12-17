@@ -17,6 +17,8 @@
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="7.0.1" />
     <PackageVersion Include="Grpc.AspNetCore" Version="2.85.0" />
     <PackageVersion Include="Scalar.AspNetCore" Version="3.5.2" />
+    <PackageVersion Include="Scrutor" Version="7.0.0" />
+    <PackageVersion Include="Scrutor.AspNetCore" Version="3.3.0" />
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>

@@ -13,6 +13,7 @@
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
 		<PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
 		<PackageReference Include="Scalar.AspNetCore" />
+		<PackageReference Include="Scrutor" />
 	</ItemGroup>
 
 </Project>
