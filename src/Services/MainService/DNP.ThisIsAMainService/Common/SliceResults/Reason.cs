@@ -1,4 +1,4 @@
-namespace DNP.ThisIsAMainService.Common.ResultPattern;
+namespace DNP.ThisIsAMainService.Common.SliceResults;
 
 public enum ReasonType
 {

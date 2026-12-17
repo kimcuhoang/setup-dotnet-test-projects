@@ -1,4 +1,4 @@
-using DNP.ThisIsAMainService.Common.ResultPattern;
+using DNP.ThisIsAMainService.Common.SliceResults;
 
 namespace DNP.ThisIsAMainService.Features.People.Create;
 

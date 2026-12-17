@@ -1,9 +1,6 @@
 using CsvHelper;
-
-using DNP.ThisIsAMainService.Common.ResultPattern;
-
+using DNP.ThisIsAMainService.Common.SliceResults;
 using Ganss.Excel;
-
 using Microsoft.AspNetCore.Mvc;
 
 namespace DNP.ThisIsAMainService.Features.People.ImportMinimal;
