@@ -10,7 +10,7 @@ internal abstract class BaseEntityHasAudit : BaseEntity
     public DateTime CreatedAt { get; internal set; }
 }
 
-internal class Campaign: BaseEntityHasAudit
+internal class Campaign : BaseEntityHasAudit
 {
     private readonly List<CampaignActivity> _activities = [];
     public IEnumerable<CampaignActivity> Activities => this._activities.AsReadOnly();

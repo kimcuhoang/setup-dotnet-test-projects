@@ -1,9 +1,7 @@
-﻿# use PowerShell instead of sh:
-set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
-
+﻿
 default:
 	clear
-	just --list
+	@just --list
 
 install-dotnet-tools:
 	clear
@@ -27,41 +25,43 @@ latest-nuget-packages:
 
 clean-untrack:
 	clear
-	git clean -fdx
+	git clean -dfx
 
 add-migration name:
 	clear
 	dotnet ef migrations add {{name}} \
 		-p src/Services/MainService/DNP.ThisIsAMainService \
 		-s src/Services/MainService/DNP.ThisIsAMainService \
-		-c PeopleDbContext \
-		-o Shared/Infrastructures/Persistence/Migrations
+		-c AppDbContext \
+		-o Infrastructures/EntityFramework/Migrations
 
 remove-migration:
 	clear
 	dotnet ef migrations remove \
 		-p src/Services/MainService/DNP.ThisIsAMainService \
 		-s src/Services/MainService/DNP.ThisIsAMainService \
-		-c PeopleDbContext
+		-c AppDbContext
 
 revert-migration name:
 	clear
 	dotnet ef database update {{name}} \
 		-p src/Services/MainService/DNP.ThisIsAMainService \
 		-s src/Services/MainService/DNP.ThisIsAMainService \
-		-c PeopleDbContext
+		-c AppDbContext
 
 migration-bundle:
 	clear
 	dotnet ef migrations bundle \
 		-p src/Services/MainService/DNP.ThisIsAMainService \
 		-s src/Services/MainService/DNP.ThisIsAMainService \
-		-c PeopleDbContext \
+		-c AppDbContext \
 		-o deploy/efbundle.exe --force
 
 migration-run:
 	clear
-	deploy/efbundle.exe --verbose --connection "Data Source=localhost,1433;Initial Catalog=People-Service;User ID=sa;Password=P@ssword;TrustServerCertificate=true;"
+	deploy/efbundle.exe \
+		--verbose \
+		--connection "Data Source=localhost,1433;Initial Catalog=People-Service;User ID=sa;Password=P@ssword;TrustServerCertificate=true;"
 
 build:
 	clear
@@ -70,13 +70,20 @@ build:
 
 test: build
 	clear
-	dotnet test src/Services/MainService/DNP.ThisIsAMainService.Tests --no-build --verbosity normal
+	dotnet test src/Services/MainService/DNP.ThisIsAMainService.Tests --no-build --no-restore --verbosity normal
 
 ms-test: build
 	clear
-	dotnet run --project src/Services/MainService/DNP.ThisIsAMainService.Tests --no-build --no-restore --verbosity normal
+	dotnet run \
+		--project src/Services/MainService/DNP.ThisIsAMainService.Tests \
+		--no-build --no-restore --verbosity normal
 
 start: migration-bundle migration-run
 	clear
-	dotnet watch --project src/Services/MainService/DNP.ThisIsAMainService \
+	dotnet watch \
+		--project src/Services/MainService/DNP.ThisIsAMainService \
 		--no-build --no-launch-profile --no-restore --verbosity normal 
+
+dotnet-format:
+	clear
+	dotnet format --exclude **/Migrations

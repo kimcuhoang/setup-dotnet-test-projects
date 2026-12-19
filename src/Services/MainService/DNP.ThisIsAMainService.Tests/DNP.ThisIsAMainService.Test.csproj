@@ -4,6 +4,8 @@
 	<OutputType>Exe</OutputType>
     <RootNamespace>DNP.ThisIsAMainService.Tests</RootNamespace>
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+	<NoWarn>$(NoWarn);xUnit1073</NoWarn>
+	
   </PropertyGroup>
 
   <ItemGroup>
