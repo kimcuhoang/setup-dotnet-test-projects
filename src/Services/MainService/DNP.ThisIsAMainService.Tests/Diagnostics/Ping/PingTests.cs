@@ -1,5 +1,6 @@
-using DNP.ThisIsAMainService.Common.SliceEndpoints;
 using DNP.ThisIsAMainService.Features.Diagnostics.Ping;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Routing;
 
 namespace DNP.ThisIsAMainService.Tests.Diagnostics.Ping;
 
@@ -19,38 +20,38 @@ public sealed class PingTests(TestCollectionFixture collectionFixture, ITestOutp
     [Fact]
     public async Task PingAnswers200WithPongAsJson()
     {
-        var endpoint = ScopeServiceProvider.GetRequiredService<PingEndpoint>();
+        ISliceEndpoint endpoint = ScopeServiceProvider.GetRequiredService<PingEndpoint>();
         using var client = WebApplicationFactory.CreateClient();
 
-        var response = await client.GetAsync(endpoint.Url, CancellationToken);
+        var response = await client.GetAsync(endpoint.GetUrl(), CancellationToken);
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
         (response.Content.Headers.ContentType?.MediaType).ShouldBe("application/json");
         (await response.Content.ReadFromJsonAsync<string>(CancellationToken)).ShouldBe("pong");
     }
 
-    // [Fact]
-    // public async Task OpenApiDocumentDescribesPingAs200String()
-    // {
-    //     var endpoint = ScopeServiceProvider.GetRequiredService<PingEndpoint>();
-    //     using var client = WebApplicationFactory.CreateClient();
-
-    //     var response = await client.GetAsync(DocumentPath, CancellationToken);
-
-    //     response.StatusCode.ShouldBe(HttpStatusCode.OK);
-    //     using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(CancellationToken));
-    //     var schema = document.RootElement
-    //         .GetProperty("paths").GetProperty(endpoint.Url).GetProperty("get")
-    //         .GetProperty("responses").GetProperty("200")
-    //         .GetProperty("content").GetProperty("application/json")
-    //         .GetProperty("schema");
-
-    //     schema.GetProperty("type").GetString().ShouldBe("string");
-    // }
-
     private sealed class TestGroup(string prefix, ISliceEndpointGroup parent) : ISliceEndpointGroup
     {
         public ISliceEndpointGroup Parent => parent;
         public string Prefix => prefix;
+
+        public RouteGroupBuilder RouteGroupBuilder { get; private set; }
+
+        public void Configure(WebApplication app, ISliceEndpointGroup? parent = null)
+        {
+            this.RouteGroupBuilder = app.MapGroup(Prefix);
+        }
+    }
+
+    private sealed class RootGroup : ISliceEndpointGroup
+    {
+        public string Prefix => string.Empty;
+
+        public RouteGroupBuilder RouteGroupBuilder { get; private set; }
+
+        public void Configure(WebApplication app, ISliceEndpointGroup? parent = null)
+        {
+            this.RouteGroupBuilder = app.MapGroup(Prefix);
+        }
     }
 }

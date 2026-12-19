@@ -1,5 +1,3 @@
-using System.Net.Http.Json;
-
 using DNP.ThisIsAMainService.Features.People.Create;
 
 using Microsoft.AspNetCore.Mvc;
@@ -8,7 +6,7 @@ namespace DNP.ThisIsAMainService.Tests.TestPeople;
 
 public class TestCreatePersonViaApi(TestCollectionFixture collectionFixture, ITestOutputHelper testOutputHelper) : TestClassBase(collectionFixture, testOutputHelper)
 {
-    private static readonly string API_PATH = $"/people{CreatePeopleEndpoint.Route}";
+    private ISliceEndpoint Endpoint => this.ScopeServiceProvider.GetRequiredService<CreatePeopleEndpoint>();
 
     [Fact]
     public async Task CreatePersonSuccessfully()
@@ -16,7 +14,7 @@ public class TestCreatePersonViaApi(TestCollectionFixture collectionFixture, ITe
         var payload = new CreatePersonPayload("Success");
         var httpClient = this.WebApplicationFactory.CreateClient();
 
-        var response = await httpClient.PostAsJsonAsync(API_PATH, payload, this.CancellationToken);
+        var response = await httpClient.PostAsJsonAsync(this.Endpoint.GetUrl(), payload, this.CancellationToken);
         response.StatusCode.ShouldBe(HttpStatusCode.Created);
     }
 
@@ -26,7 +24,7 @@ public class TestCreatePersonViaApi(TestCollectionFixture collectionFixture, ITe
         var payload = new CreatePersonPayload("DUPLICATE");
         var httpClient = this.WebApplicationFactory.CreateClient();
 
-        var response = await httpClient.PostAsJsonAsync(API_PATH, payload, this.CancellationToken);
+        var response = await httpClient.PostAsJsonAsync(this.Endpoint.GetUrl(), payload, this.CancellationToken);
         response.StatusCode.ShouldBe(HttpStatusCode.NotAcceptable);
     }
 
@@ -36,7 +34,7 @@ public class TestCreatePersonViaApi(TestCollectionFixture collectionFixture, ITe
         var payload = new CreatePersonPayload("EXCEPTION");
         var httpClient = this.WebApplicationFactory.CreateClient();
 
-        var response = await httpClient.PostAsJsonAsync(API_PATH, payload, this.CancellationToken);
+        var response = await httpClient.PostAsJsonAsync(this.Endpoint.GetUrl(), payload, this.CancellationToken);
         response.StatusCode.ShouldBe(HttpStatusCode.InternalServerError);
 
         var problemDetail = await response.Content.ReadFromJsonAsync<ProblemDetails>(this.CancellationToken);

@@ -1,31 +1,31 @@
 
+using DNP.ThisIsAMainService.Common.SliceEndpoints;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DNP.ThisIsAMainService.Features.People.Create;
 
-public static class CreatePeopleEndpoint
+public class CreatePeopleEndpoint : ISliceEndpoint
 {
-    public static readonly string Route = @"/";
+    public string Route => string.Empty;
 
-    extension(RouteGroupBuilder builder)
+    public string FullPrefix { get; private set; } = string.Empty;
+
+    public RouteHandlerBuilder Map(ISliceEndpointGroup group)
     {
-        public RouteGroupBuilder AddCreatePersonEndpoint()
-        {
-            builder.MapPost(Route, async (
-                [FromBody] CreatePersonPayload payload,
-                [FromServices] CreatePeopleCommandHandler handler,
-                CancellationToken cancellationToken = default
-            ) =>
-            {
-                var command = new CreatePeopleCommand(payload);
-                var result = await handler.Handle(command, cancellationToken);
-                return result.ToTypedResult(() => TypedResults.Created());
-            })
-            .Produces(StatusCodes.Status201Created)
-            .Produces(StatusCodes.Status406NotAcceptable)
-            .Produces(StatusCodes.Status500InternalServerError);
+        this.FullPrefix = $"{group.FullPrefix()}{this.Route}";
 
-            return builder;
-        }
+        return group.RouteGroupBuilder.MapPost(this.Route, async (
+            [FromBody] CreatePersonPayload payload,
+            [FromServices] CreatePeopleCommandHandler handler,
+            CancellationToken cancellationToken = default
+        ) =>
+        {
+            var command = new CreatePeopleCommand(payload);
+            var result = await handler.Handle(command, cancellationToken);
+            return result.ToTypedResult(() => TypedResults.Created());
+        })
+        .Produces(StatusCodes.Status201Created)
+        .Produces(StatusCodes.Status406NotAcceptable)
+        .Produces(StatusCodes.Status500InternalServerError);
     }
 }

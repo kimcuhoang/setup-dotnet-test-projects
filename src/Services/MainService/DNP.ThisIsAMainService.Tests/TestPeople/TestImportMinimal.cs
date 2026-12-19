@@ -1,13 +1,13 @@
-using System.Net.Http.Json;
 using System.Text;
-
 using DNP.ThisIsAMainService.Features.People.ImportMinimal;
+
 
 namespace DNP.ThisIsAMainService.Tests.TestPeople;
 
 public class TestImportMinimal(TestCollectionFixture collectionFixture, ITestOutputHelper testOutputHelper) : TestClassBase(collectionFixture, testOutputHelper)
 {
-    private static readonly string API_PATH = $"/people{ImportMinimalEndpoint.Route}";
+    private ISliceEndpoint Endpoint => this.ScopeServiceProvider.GetRequiredService<ImportMinimalEndpoint>();
+
     [Fact]
     public async Task ShouldBeSuccess()
     {
@@ -27,7 +27,7 @@ public class TestImportMinimal(TestCollectionFixture collectionFixture, ITestOut
         formData.Add(new StreamContent(csvStream), name: "ImportFile", fileName: "abc.csv");
 
         var httpClient = this.WebApplicationFactory.CreateClient();
-        var response = await httpClient.PostAsync(API_PATH, formData, this.CancellationToken);
+        var response = await httpClient.PostAsync(this.Endpoint.GetUrl(), formData, this.CancellationToken);
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
 
         var results = await response.Content.ReadFromJsonAsync<List<ImportMinimalPersonModel>>(this.CancellationToken);

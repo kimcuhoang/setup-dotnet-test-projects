@@ -2,19 +2,21 @@ using DNP.ThisIsAMainService.Common.SliceEndpoints;
 
 namespace DNP.ThisIsAMainService.Features.Diagnostics.Ping;
 
-public sealed class PingEndpoint(DiagnosticsEndpointGroup group) : ISliceEndpoint<DiagnosticsEndpointGroup>
+public sealed class PingEndpoint : ISliceEndpoint
 {
     public string Route => "/ping";
 
-    public string Url => SliceUrl.For(((ISliceEndpointGroup)group).FullPrefix() + Route);
+    public string FullPrefix { get; private set; }
 
-    public RouteHandlerBuilder Map(IEndpointRouteBuilder group)
+    public RouteHandlerBuilder Map(ISliceEndpointGroup group)
     {
-        return group.MapGet(Route, async (CancellationToken cancellationToken) =>
+        this.FullPrefix = $"{group.FullPrefix()}{this.Route}";
+
+        return group.RouteGroupBuilder.MapGet(this.Route, async (PingHandler handler, CancellationToken cancellationToken) =>
         {
-            var handler = new PingHandler();
             var result = await handler.Handle(new PingRequest(), cancellationToken);
             return result.ToTypedResult(value => TypedResults.Ok(value));
         });
     }
+
 }

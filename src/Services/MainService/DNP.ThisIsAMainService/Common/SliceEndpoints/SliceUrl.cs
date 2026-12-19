@@ -44,7 +44,7 @@ public static class SliceUrl
             segments.Add(text.ToString());
         }
 
-        return "/" + string.Join('/', segments);
+        return $"/{string.Join('/', segments)}";
     }
 
     private static string Escape(object value) =>

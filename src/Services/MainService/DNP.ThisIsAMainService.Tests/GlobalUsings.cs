@@ -13,6 +13,8 @@ global using Xunit;
 global using Xunit.v3;
 global using DNP.ThisIsAMainService.Tests.Setup;
 
+global using DNP.ThisIsAMainService.Common.SliceEndpoints;
+
 global using PersonDomain = DNP.ThisIsAMainService.Domain.People.Person;
 
 using DNP.ThisIsAMainService.Tests;
