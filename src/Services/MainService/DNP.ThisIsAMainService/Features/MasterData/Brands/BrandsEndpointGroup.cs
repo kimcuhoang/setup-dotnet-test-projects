@@ -7,7 +7,7 @@ public class BrandsEndpointGroup(
 ) : ISliceEndpointGroup
 {
     public ISliceEndpointGroup? Parent { get; private set; } = null;
-
+    public IEnumerable<ISliceEndpoint> Endpoints => endpoints;
     public string Prefix => "/brands";
 
     public RouteGroupBuilder RouteGroupBuilder { get; private set; }

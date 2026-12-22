@@ -3,6 +3,8 @@ namespace DNP.ThisIsAMainService.Common.SliceEndpoints;
 public interface ISliceEndpointGroup
 {
     ISliceEndpointGroup? Parent => null;
+    IEnumerable<ISliceEndpointGroup> EndpointGroupChildren => Array.Empty<ISliceEndpointGroup>();
+    IEnumerable<ISliceEndpoint> Endpoints => Array.Empty<ISliceEndpoint>();
     RouteGroupBuilder RouteGroupBuilder { get; }
 
     string Prefix { get; }

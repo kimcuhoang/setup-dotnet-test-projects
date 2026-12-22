@@ -7,7 +7,7 @@ public class MasterDataEndpointGroup(
 ) : ISliceEndpointGroup
 {
     public string Prefix => "/tenants/{tenant-code}/master-data";
-
+    public IEnumerable<ISliceEndpointGroup> EndpointGroupChildren => endpointGroups;
     public RouteGroupBuilder RouteGroupBuilder { get; private set; }
 
     public void Configure(WebApplication app, ISliceEndpointGroup? parent = null)

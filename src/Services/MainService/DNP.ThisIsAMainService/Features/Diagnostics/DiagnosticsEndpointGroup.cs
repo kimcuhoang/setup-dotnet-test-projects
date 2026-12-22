@@ -8,6 +8,8 @@ public sealed class DiagnosticsEndpointGroup(
 {
     public string Prefix => "/diagnostics";
 
+    public IEnumerable<ISliceEndpoint> Endpoints => endpoints;
+
     public RouteGroupBuilder RouteGroupBuilder { get; private set; }
 
     public void Configure(WebApplication app, ISliceEndpointGroup? parent = null)
