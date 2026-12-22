@@ -3,6 +3,7 @@ using DNP.ThisIsAMainService.Tests.TestOOP.Dto;
 using DNP.ThisIsAMainService.Tests.TestOOP.DtoV1;
 
 namespace DNP.ThisIsAMainService.Tests.TestOOP;
+
 public class TestSetupWithOOP
 {
     [Fact]
@@ -57,8 +58,8 @@ public class TestSetupWithOOP
     [Fact]
     public void ShouldBeCorrectV1()
     {
-        var campaign = new Campaign 
-        { 
+        var campaign = new Campaign
+        {
             Id = Guid.CreateVersion7(),
             CreatedAt = DateTime.UtcNow
         };

@@ -1,0 +1,19 @@
+﻿using DNP.ThisIsAMainService.Domain.People;
+
+namespace DNP.ThisIsAMainService.Infrastructures.EntityFramework.Repositories;
+
+public class PersonRepository(AppDbContext dbContext) : IPersonRepository
+{
+    private readonly AppDbContext _dbContext = dbContext;
+
+    public async Task Add(Person person, CancellationToken cancellationToken = default)
+    {
+        var existingPerson = await this._dbContext.People.FindAsync([person.Id], cancellationToken);
+        if (existingPerson is not null)
+        {
+            throw new InvalidOperationException($"Person with ID {person.Id} already exists.");
+        }
+        this._dbContext.People.Add(person);
+        await this._dbContext.SaveChangesAsync(cancellationToken);
+    }
+}
